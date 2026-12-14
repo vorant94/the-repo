@@ -42,6 +42,17 @@ pnpm run unused-code:check                 # Knip unused code analysis
 
 **Common per-project:** Most apps support `start:dev`, `build`, `ts:check`. E2E projects add `e2e:install`, `e2e`, `e2e:ui`. Deploy commands vary by platform (Cloudflare Pages/Workers).
 
+## Dependencies and Generated Files
+
+- Never manually edit generated files, including lockfiles and generated types. Change their source inputs and run the owning tool. Copying generated entries between files or using scripts to patch them is also manual editing.
+- To recover from an incorrect generated change, restore the affected file from the appropriate Git revision, preserving any pre-existing user changes, then regenerate it with the owning tool.
+- Keep dependency updates scoped to the requested package and version range. Inspect the manifest and lockfile diffs immediately after every dependency command; a workspace filter does not guarantee unrelated resolutions stay unchanged. Investigate unrelated version changes before installing or committing them.
+- Do not run dependency-mutating pnpm commands with a workspace filter in this shared installation. A filtered update pruned shared store entries while leaving other workspaces' links pointing to removed locations. Workspace filters remain appropriate for running package scripts and read-only queries.
+- For a targeted dependency change, edit the target package manifest and run `pnpm install --prefer-frozen-lockfile` from the repository root for the full workspace. Verify the manifest and lockfile diffs afterward; do not assume the command preserved existing resolutions. Use full root `pnpm install --frozen-lockfile` when no resolution changes are intended.
+- If a dependency command breaks other workspaces' links, inspect and correct its source and lockfile changes through the owning tools before running a full root install. Do not repair links manually or mistake broken installation links for missing dependency declarations.
+- Run commands that share generated files or caches sequentially, including Astro build, sync, and type checks for the same app.
+- Diagnose failures introduced by your commands and repair them within the authorized scope. Check dependency declarations, installed links, and lockfile changes before blaming application code or calling a failure pre-existing. Verify upstream issues and fixed releases before adding dependency workarounds.
+
 ## Code Style (Biome)
 
 Always run Biome from repo root. Rules:
@@ -60,6 +71,8 @@ Always run Biome from repo root. Rules:
 **pre-commit:** `pnpm run lint:ci`, `pnpm -r run --if-present ts:check`
 **pre-push:** `pnpm -r run --if-present ts:codegen && pnpm run unused-code:check`
 
+Keep hooks enabled. Fix failures introduced by your changes before committing or pushing; do not offer bypassing hooks as the default recovery. Continue an already authorized commit and push after successful repair without asking for the same authorization again.
+
 ## Programming Preferences
 
 **Philosophy:**
@@ -70,7 +83,7 @@ Always run Biome from repo root. Rules:
 - Early returns always: `if (!value) { return; }` not `if (value) { ... }` — all contexts including small functions, disposal handlers
 - Avoid unnecessary nesting — main logic flows without deep nesting
 - Keep distinct actions in separate statements — extract and validate inputs before using them in queries or other operations
-- When approach fails: investigate, present findings, stop and wait
+- When an approach fails: investigate and explain the cause. Repair failures introduced by your own work within the authorized scope; stop and ask only when recovery requires a new decision or action outside that scope.
 - Prefer library-native APIs over custom workarounds — check library first before implementing
 - Prefer built-in coercion and defaults. Add restrictions only when required by the domain or explicitly requested.
 - Preserve domain data, information, and business rules when porting or refactoring. Do not discard fields or combine parsing with aggregation just because current callers do not need the original records.
