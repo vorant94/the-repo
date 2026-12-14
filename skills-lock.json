@@ -1,35 +1,49 @@
 {
-  "version": 1,
   "skills": {
     "caveman": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
+      "computedHash": "67fb5b0140724541f575e8b789f0d320a0fe65d26d2ca12a666533e44d2b5e8e",
       "skillPath": "skills/caveman/SKILL.md",
-      "computedHash": "59e1fe0d3eeb4189ee5c467efde567672e5cacb41f157c477a6152ca907d44ea"
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
     },
     "caveman-commit": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
+      "computedHash": "248b3a443a6f80ccaa99741c60078379c7d316077e3bb52cc6ccb0f29037a9cf",
       "skillPath": "skills/caveman-commit/SKILL.md",
-      "computedHash": "790a4eeace0be35c6691faf923518ba5bd50f1f1305d1101d09dd4971be94e00"
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
     },
     "chrome-devtools": {
-      "source": "chromedevtools/chrome-devtools-mcp",
-      "sourceType": "github",
+      "computedHash": "b9f4c5e4893cff454145fccc7cd5b95c5d7fa47582e29c7eb9bddb94737f2a8a",
       "skillPath": "skills/chrome-devtools/SKILL.md",
-      "computedHash": "5260f8bf2b080592eec1a381cbe381e6a5ba52cbc7d374ed97df588872afb2ad"
+      "source": "chromedevtools/chrome-devtools-mcp",
+      "sourceType": "github"
     },
     "context7-mcp": {
-      "source": "upstash/context7",
-      "sourceType": "github",
+      "computedHash": "f2a8b80ce43af97de0d503b3ece94e3ad3628decaf3c18b630bc8c6f59e175a1",
       "skillPath": "skills/context7-mcp/SKILL.md",
-      "computedHash": "5469e63939588b98cc8185697897960793e44318a0a4f64af52cb326da24f897"
+      "source": "upstash/context7",
+      "sourceType": "github"
+    },
+    "grill-me": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "simplify": {
-      "source": "brianlovin/agent-config",
-      "sourceType": "github",
+      "computedHash": "d6b37f3a75b69303fbab569f4822e34b76eb3238ac9adf1e604f2ff9fb29524b",
       "skillPath": "skills/simplify/SKILL.md",
-      "computedHash": "322a20071306ede626dc73ac05182b08c97b60781e23ec3fbf23f85a4d27d111"
+      "source": "brianlovin/agent-config",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

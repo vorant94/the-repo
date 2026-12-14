@@ -8,7 +8,7 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
     "@fortawesome/fontawesome-free": "^7.3.1",
-    "@hookform/resolvers": "^5.2.2",
+    "@hookform/resolvers": "^5.9.2",
     "@lottiefiles/react-lottie-player": "^3.6.0",
     "@octokit/rest": "^22.0.1",
     "@tailwindcss/typography": "^0.5.20",

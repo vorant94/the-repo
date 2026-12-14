@@ -1,4 +1,5 @@
 import cloudflare from "@astrojs/cloudflare";
+import { unified } from "@astrojs/markdown-remark";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -122,50 +123,52 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    remarkPlugins: [
-      () =>
-        (tree, { data }) => {
-          const textOnPage = toString(tree);
-          const readingTime = getReadingTime(textOnPage);
-          // biome-ignore lint/style/noNonNullAssertion: copied from astro docs
-          data.astro!.frontmatter!.minutesRead = readingTime.text;
-        },
-    ],
-    rehypePlugins: [
-      rehypeSlug,
-      [
-        rehypeClassNames,
-        {
-          "h1,h2,h3,h4,h5,h6": "group",
-        } satisfies Parameters<typeof rehypeClassNames>[0],
+    processor: unified({
+      remarkPlugins: [
+        () =>
+          (tree, { data }) => {
+            const textOnPage = toString(tree);
+            const readingTime = getReadingTime(textOnPage);
+            // biome-ignore lint/style/noNonNullAssertion: copied from astro docs
+            data.astro!.frontmatter!.minutesRead = readingTime.text;
+          },
       ],
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: "append",
-          content: () => {
-            // can't use directly with dots, because it fails to pass tailwindcss
-            // class detection
-            const classnames = "ml-2 invisible text-sm group-hover:visible";
+      rehypePlugins: [
+        rehypeSlug,
+        [
+          rehypeClassNames,
+          {
+            "h1,h2,h3,h4,h5,h6": "group",
+          } satisfies Parameters<typeof rehypeClassNames>[0],
+        ],
+        [
+          rehypeAutolinkHeadings,
+          {
+            behavior: "append",
+            content: () => {
+              // can't use directly with dots, because it fails to pass tailwindcss
+              // class detection
+              const classnames = "ml-2 invisible text-sm group-hover:visible";
 
-            return h(`span.${classnames.replace(" ", ".")}`, "🔗");
-          },
-          properties: ({ children }) => {
-            const text = children.find((child) => child.type === "text");
-            return {
-              className: ["no-underline"],
-              ariaLabel: text?.value,
-            };
-          },
-        } satisfies Parameters<typeof rehypeAutolinkHeadings>[0],
+              return h(`span.${classnames.replace(" ", ".")}`, "🔗");
+            },
+            properties: ({ children }) => {
+              const text = children.find((child) => child.type === "text");
+              return {
+                className: ["no-underline"],
+                ariaLabel: text?.value,
+              };
+            },
+          } satisfies Parameters<typeof rehypeAutolinkHeadings>[0],
+        ],
+        [
+          rehypeExternalLinks,
+          {
+            target: "_blank",
+          } satisfies Parameters<typeof rehypeExternalLinks>[0],
+        ],
       ],
-      [
-        rehypeExternalLinks,
-        {
-          target: "_blank",
-        } satisfies Parameters<typeof rehypeExternalLinks>[0],
-      ],
-    ],
+    }),
     shikiConfig: {
       themes: {
         light: "github-light",
