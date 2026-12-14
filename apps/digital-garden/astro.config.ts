@@ -1,19 +1,14 @@
 import cloudflare from "@astrojs/cloudflare";
-import { unified } from "@astrojs/markdown-remark";
+import { satteri, satteriHeadingIdsPlugin } from "@astrojs/markdown-satteri";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, envField } from "astro/config";
 import autoprefixer from "autoprefixer";
 import cssnano from "cssnano";
-import { h } from "hastscript";
-// biome-ignore lint/suspicious/noShadowRestrictedNames: 3-rd party name
-import { toString } from "mdast-util-to-string";
+import { toString as mdastToString } from "mdast-util-to-string";
 import getReadingTime from "reading-time";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeClassNames from "rehype-class-names";
-import rehypeExternalLinks from "rehype-external-links";
-import rehypeSlug from "rehype-slug";
+import { defineHastPlugin, defineMdastPlugin } from "satteri";
 import {
   defaultLang,
   languages,
@@ -123,50 +118,92 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    processor: unified({
-      remarkPlugins: [
-        () =>
-          (tree, { data }) => {
-            const textOnPage = toString(tree);
-            const readingTime = getReadingTime(textOnPage);
-            // biome-ignore lint/style/noNonNullAssertion: copied from astro docs
-            data.astro!.frontmatter!.minutesRead = readingTime.text;
-          },
-      ],
-      rehypePlugins: [
-        rehypeSlug,
-        [
-          rehypeClassNames,
-          {
-            "h1,h2,h3,h4,h5,h6": "group",
-          } satisfies Parameters<typeof rehypeClassNames>[0],
-        ],
-        [
-          rehypeAutolinkHeadings,
-          {
-            behavior: "append",
-            content: () => {
-              // can't use directly with dots, because it fails to pass tailwindcss
-              // class detection
-              const classnames = "ml-2 invisible text-sm group-hover:visible";
+    processor: satteri({
+      mdastPlugins: [
+        defineMdastPlugin({
+          name: "reading-time",
+          after(root, context) {
+            const astro = context.data.astro;
+            if (!astro) {
+              return;
+            }
 
-              return h(`span.${classnames.replace(" ", ".")}`, "🔗");
+            const text = mdastToString(root);
+            astro.frontmatter.minutesRead = getReadingTime(text).text;
+          },
+        }),
+      ],
+      hastPlugins: [
+        satteriHeadingIdsPlugin,
+        defineHastPlugin({
+          name: "heading-links",
+          element: {
+            filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
+            visit(node, context) {
+              const id = node.properties.id;
+              if (typeof id !== "string") {
+                return;
+              }
+
+              const text = node.children.find((child) => child.type === "text");
+              const classes = node.properties.className;
+              const classNames = Array.isArray(classes)
+                ? classes
+                : classes
+                  ? [classes]
+                  : [];
+              context.setProperty(node, "className", [...classNames, "group"]);
+              context.appendChild(node, {
+                type: "element",
+                tagName: "a",
+                properties: {
+                  className: ["no-underline"],
+                  ariaLabel: text?.value,
+                  href: `#${id}`,
+                },
+                children: [
+                  {
+                    type: "element",
+                    tagName: "span",
+                    properties: {
+                      className: [
+                        "ml-2",
+                        "invisible",
+                        "text-sm",
+                        "group-hover:visible",
+                      ],
+                    },
+                    children: [{ type: "text", value: "🔗" }],
+                  },
+                ],
+              });
             },
-            properties: ({ children }) => {
-              const text = children.find((child) => child.type === "text");
-              return {
-                className: ["no-underline"],
-                ariaLabel: text?.value,
-              };
+          },
+        }),
+        defineHastPlugin({
+          name: "external-links",
+          element: {
+            filter: ["a"],
+            visit(node, context) {
+              const href = node.properties.href;
+              if (typeof href !== "string") {
+                return;
+              }
+
+              const protocol = href.slice(0, href.indexOf(":"));
+              if (
+                !href.startsWith("//") &&
+                protocol !== "http" &&
+                protocol !== "https"
+              ) {
+                return;
+              }
+
+              context.setProperty(node, "rel", ["nofollow"]);
+              context.setProperty(node, "target", "_blank");
             },
-          } satisfies Parameters<typeof rehypeAutolinkHeadings>[0],
-        ],
-        [
-          rehypeExternalLinks,
-          {
-            target: "_blank",
-          } satisfies Parameters<typeof rehypeExternalLinks>[0],
-        ],
+          },
+        }),
       ],
     }),
     shikiConfig: {

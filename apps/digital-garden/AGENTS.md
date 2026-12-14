@@ -5,7 +5,7 @@ Astro blog with React components and Cloudflare hosting. Workspace name: `digita
 ## Architecture
 
 - Content collections are defined in `src/content.config.ts`; posts live in `src/blog/`.
-- The app includes i18n and custom rehype/remark plugins.
+- The app includes i18n and custom Sätteri MDAST/HAST plugins inline in `astro.config.ts`.
 
 ## Related Guidance
 

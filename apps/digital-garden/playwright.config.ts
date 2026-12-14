@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 import dotenv from "dotenv";
 import { z } from "zod";
 
+const localUrl = "http://127.0.0.1:4321";
+
 const { error, parsed } = dotenv.config();
 
 const dotenvConfig = z
@@ -28,7 +30,7 @@ export default defineConfig({
     baseURL:
       dotenvConfig.NODE_ENV === "production"
         ? "https://vorant94.dev"
-        : "http://localhost:4321",
+        : localUrl,
     trace: "on-first-retry",
   },
   projects: [
@@ -48,7 +50,7 @@ export default defineConfig({
       ? undefined
       : {
           command: "npm run start:dev",
-          url: "http://localhost:4321",
+          url: localUrl,
           reuseExistingServer: !dotenvConfig.CI,
         },
 });
