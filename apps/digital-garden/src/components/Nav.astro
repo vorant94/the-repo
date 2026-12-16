@@ -23,32 +23,32 @@ const navLinksMeta = [
 ---
 
 <va-nav>
-	<nav
-		data-testid="desktop-nav"
-		class="hidden lg:flex"
-	>
-		<menu class="flex gap-3 md:gap-4 lg:gap-6">
-			{navLinksMeta.map((navLink) => (
-				<NavLink href={navLink.url}>
-					{navLink.label}
-				</NavLink>
-			))}
-		</menu>
-	</nav>
+  <nav
+    data-testid="desktop-nav"
+    class="hidden lg:flex"
+  >
+    <menu class="flex gap-3 md:gap-4 lg:gap-6">
+      {navLinksMeta.map((navLink) => (
+        <NavLink href={navLink.url}>{navLink.label}</NavLink>
+      ))}
+    </menu>
+  </nav>
 
-	<Button
-		aria-label="mobile-nav-open"
-		className="lg:hidden"
-	>
-		<Icon glyph="menu" />
-	</Button>
+  <Button
+    aria-label="mobile-nav-open"
+    className="lg:hidden"
+  >
+    <Icon glyph="menu" />
+  </Button>
 
   <template>
     <div
       id="mobile-nav"
-      class="fixed top-0 left-0 z-10 h-dvh w-dvw backdrop-blur-sm backdrop-filter transition duration-300 -translate-y-full"
+      class="fixed top-0 left-0 z-10 h-dvh w-dvw -translate-y-full backdrop-blur-sm backdrop-filter transition duration-300"
     >
-      <div class="mx-auto flex h-full flex-col sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl">
+      <div
+        class="mx-auto flex h-full flex-col sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl"
+      >
         <Header>
           <Button aria-label="mobile-nav-close">
             <Icon glyph="close" />
@@ -61,9 +61,7 @@ const navLinksMeta = [
         >
           <menu class="flex flex-col gap-3 px-6">
             {navLinksMeta.map((navLink) => (
-                <NavLink href={navLink.url}>
-                {navLink.label}
-              </NavLink>
+              <NavLink href={navLink.url}>{navLink.label}</NavLink>
             ))}
           </menu>
         </nav>
@@ -73,50 +71,78 @@ const navLinksMeta = [
 </va-nav>
 
 <script>
-  customElements.define("va-nav", class extends HTMLElement {
+customElements.define(
+  "va-nav",
+  class extends HTMLElement {
     #mobileNavTemplateEl!: HTMLTemplateElement;
     #mobileNavEl!: HTMLElement;
     #openMobileNavButtonEl!: HTMLButtonElement;
     #closeMobileNavButtonEl!: HTMLButtonElement;
 
     connectedCallback() {
-      this.#queryElements()
+      this.#queryElements();
 
-      this.#openMobileNavButtonEl.addEventListener("click", this.#openMobileNav);
-      this.#closeMobileNavButtonEl.addEventListener('click', this.#closeMobileNav);
+      this.#openMobileNavButtonEl.addEventListener(
+        "click",
+        this.#openMobileNav,
+      );
+      this.#closeMobileNavButtonEl.addEventListener(
+        "click",
+        this.#closeMobileNav,
+      );
       window.addEventListener("resize", this.#closeMobileNavOnResize);
-      document.addEventListener("astro:before-preparation", this.#closeMobileNav);
+      document.addEventListener(
+        "astro:before-preparation",
+        this.#closeMobileNav,
+      );
     }
 
     disconnectedCallback() {
-      this.#openMobileNavButtonEl.removeEventListener("click", this.#openMobileNav);
-      this.#closeMobileNavButtonEl.removeEventListener('click', this.#closeMobileNav);
-      window.removeEventListener('resize', this.#closeMobileNavOnResize)
-      document.removeEventListener("astro:before-preparation", this.#closeMobileNav);
+      this.#openMobileNavButtonEl.removeEventListener(
+        "click",
+        this.#openMobileNav,
+      );
+      this.#closeMobileNavButtonEl.removeEventListener(
+        "click",
+        this.#closeMobileNav,
+      );
+      window.removeEventListener("resize", this.#closeMobileNavOnResize);
+      document.removeEventListener(
+        "astro:before-preparation",
+        this.#closeMobileNav,
+      );
     }
 
     #queryElements() {
-      const openMobileNavButtonEl = this.querySelector<HTMLButtonElement>("button[aria-label='mobile-nav-open']");
+      const openMobileNavButtonEl = this.querySelector<HTMLButtonElement>(
+        "button[aria-label='mobile-nav-open']",
+      );
       if (!openMobileNavButtonEl) {
         throw new Error("Can't find mobile nav open button");
       }
       this.#openMobileNavButtonEl = openMobileNavButtonEl;
 
       const mobileNavTemplateEl = this.querySelector("template");
-      if(!mobileNavTemplateEl) {
+      if (!mobileNavTemplateEl) {
         throw new Error("Can't find mobile nav template");
       }
       this.#mobileNavTemplateEl = mobileNavTemplateEl;
 
-      const clone = document.importNode(this.#mobileNavTemplateEl.content, true);
+      const clone = document.importNode(
+        this.#mobileNavTemplateEl.content,
+        true,
+      );
       document.body.appendChild(clone);
       const mobileNavEl = document.querySelector<HTMLElement>("#mobile-nav");
-      if(!mobileNavEl) {
+      if (!mobileNavEl) {
         throw new Error("Can't find mobile nav");
       }
       this.#mobileNavEl = mobileNavEl;
 
-      const closeMobileNavButtonEl = this.#mobileNavEl.querySelector<HTMLButtonElement>("button[aria-label='mobile-nav-close']");
+      const closeMobileNavButtonEl =
+        this.#mobileNavEl.querySelector<HTMLButtonElement>(
+          "button[aria-label='mobile-nav-close']",
+        );
       if (!closeMobileNavButtonEl) {
         throw new Error("Can't find close modal button");
       }
@@ -126,7 +152,7 @@ const navLinksMeta = [
     #openMobileNav = () => {
       this.#mobileNavEl.classList.remove("-translate-y-full");
       this.#mobileNavEl.classList.add("translate-y-0");
-    }
+    };
 
     #closeMobileNavOnResize = () => {
       const width = document.documentElement.clientWidth;
@@ -134,12 +160,13 @@ const navLinksMeta = [
         return;
       }
 
-      this.#closeMobileNav()
-    }
+      this.#closeMobileNav();
+    };
 
     #closeMobileNav = () => {
       this.#mobileNavEl.classList.add("-translate-y-full");
       this.#mobileNavEl.classList.remove("translate-y-0");
-    }
-  });
+    };
+  },
+);
 </script>

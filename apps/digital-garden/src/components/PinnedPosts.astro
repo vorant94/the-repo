@@ -26,13 +26,15 @@ const pinnedPosts = sortedPosts.filter((post) => post.data.isPinned);
 
           <PostListItem
             post={post}
-            class="py-0! flex-1"
+            class="flex-1 py-0!"
           >
-            <Fragment slot="left">
-              {post.data.title}
-            </Fragment>
+            <Fragment slot="left">{post.data.title}</Fragment>
             <Fragment slot="right">
-              {formatPublishedAt(post.data.publishedAt, "short", Astro.currentLocale)}
+              {formatPublishedAt(
+                post.data.publishedAt,
+                "short",
+                Astro.currentLocale,
+              )}
             </Fragment>
           </PostListItem>
         </span>

@@ -10,21 +10,21 @@ const t = createTranslate(Astro.currentLocale);
 ---
 
 <div class="flex flex-col gap-2">
-	<Divider>
-			<Title as="h3">{t('stay-up-to-date.title')}</Title>
-	</Divider>
+  <Divider>
+    <Title as="h3">{t("stay-up-to-date.title")}</Title>
+  </Divider>
 
-	<Text as="span">
+  <Text as="span">
     {t("stay-up-to-date.text.first-paragraph.before-rss-link")}
-		<Link
-			href={getRelativeLocaleUrl(Astro.currentLocale!, "/rss.xml")}
-			target="_blank"
-		>
+    <Link
+      href={getRelativeLocaleUrl(Astro.currentLocale!, "/rss.xml")}
+      target="_blank"
+    >
       {t("stay-up-to-date.text.first-paragraph.rss-link")}
-		</Link>
-	</Text>
+    </Link>
+  </Text>
 
-	<Text as="span">
+  <Text as="span">
     {t("stay-up-to-date.text.second-paragraph")}
-	</Text>
+  </Text>
 </div>

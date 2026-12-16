@@ -20,34 +20,37 @@ const fullTitle = getFullTitle(Astro.currentLocale, title);
 
 <!doctype html>
 <html
-	lang="en"
-	class="dark:scheme-dark"
-	prefix="og: https://ogp.me/ns#">
-	<head>
-		<Meta/>
+  lang="en"
+  class="dark:scheme-dark"
+  prefix="og: https://ogp.me/ns#"
+>
+  <head>
+    <Meta />
 
-		<title>{fullTitle}</title>
+    <title>{fullTitle}</title>
 
-		<Seo
-			fullTitle={fullTitle}
-			description={description}
-			image={image}
-			type={type}
-		/>
+    <Seo
+      fullTitle={fullTitle}
+      description={description}
+      image={image}
+      type={type}
+    />
 
-		<ClientRouter />
-	</head>
-	<body class="mx-auto flex min-h-dvh flex-col bg-slate-50 sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl dark:bg-slate-900">
-		<Background/>
+    <ClientRouter />
+  </head>
+  <body
+    class="mx-auto flex min-h-dvh flex-col bg-slate-50 sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl dark:bg-slate-900"
+  >
+    <Background />
 
-		<Header>
-			<Nav/>
-		</Header>
+    <Header>
+      <Nav />
+    </Header>
 
-		<main class="flex flex-1 flex-col gap-2 px-4 py-8">
-			<slot />
-		</main>
+    <main class="flex flex-1 flex-col gap-2 px-4 py-8">
+      <slot />
+    </main>
 
-		<Footer/>
-	</body>
+    <Footer />
+  </body>
 </html>

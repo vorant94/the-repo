@@ -21,11 +21,11 @@ const t = createTranslate(Astro.currentLocale);
 ---
 
 <PostTiledList title={t("recent-posts.title")}>
-	{recentPosts.map((post) => (
-		<PostTiledListItem post={post} />
-	))}
+  {recentPosts.map((post) => <PostTiledListItem post={post} />)}
 
-	<PostTiledListEmptyItem href={getRelativeLocaleUrl(Astro.currentLocale!, "/posts")}>
+  <PostTiledListEmptyItem
+    href={getRelativeLocaleUrl(Astro.currentLocale!, "/posts")}
+  >
     {t("recent-posts.see-all")}
-	</PostTiledListEmptyItem>
+  </PostTiledListEmptyItem>
 </PostTiledList>

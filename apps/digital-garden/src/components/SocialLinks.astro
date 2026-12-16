@@ -42,24 +42,24 @@ const socialLinksMeta = [
 ---
 
 <div class="flex flex-col gap-2">
-	<Divider>
-		<Title as="h3">{t("social-links.title")}</Title>
-	</Divider>
-	<menu class="mx-auto grid grid-cols-3 gap-5">
-		{socialLinksMeta.map((socialLink) => (
-			<li>
-				<ButtonLink
-					variant="outlined"
-					href={socialLink.url}
-					target="_blank"
-					className="flex h-24 w-24 flex-col items-center justify-center gap-2 p-2 text-slate-800 dark:text-slate-100"
-				>
-					<span class="text-xl">
-						<Icon glyph={socialLink.glyph} />
-					</span>
-					<span class="max-w-full truncate">{socialLink.label}</span>
-				</ButtonLink>
-			</li>
-		))}
-	</menu>
+  <Divider>
+    <Title as="h3">{t("social-links.title")}</Title>
+  </Divider>
+  <menu class="mx-auto grid grid-cols-3 gap-5">
+    {socialLinksMeta.map((socialLink) => (
+      <li>
+        <ButtonLink
+          variant="outlined"
+          href={socialLink.url}
+          target="_blank"
+          className="flex h-24 w-24 flex-col items-center justify-center gap-2 p-2 text-slate-800 dark:text-slate-100"
+        >
+          <span class="text-xl">
+            <Icon glyph={socialLink.glyph} />
+          </span>
+          <span class="max-w-full truncate">{socialLink.label}</span>
+        </ButtonLink>
+      </li>
+    ))}
+  </menu>
 </div>

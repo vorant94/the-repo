@@ -27,51 +27,50 @@ const optimized = image && (await getImage({ src: image, format: "webp" }));
 const fullImageHref = new URL(optimized?.src ?? "/favicon.ico", href).href;
 ---
 
-
 {/* FACEBOOK */}
 <meta
-	property="og:title"
-	content={fullTitle}
-/>
+  property="og:title"
+  content={fullTitle}
+>
 <meta
-	property="og:description"
-	content={description}
-/>
+  property="og:description"
+  content={description}
+>
 <meta
-	property="og:url"
-	content={href}
-/>
+  property="og:url"
+  content={href}
+>
 <meta
-	property="og:image"
-	content={fullImageHref}
-/>
+  property="og:image"
+  content={fullImageHref}
+>
 <meta
-	property="og:type"
-	content={type}
-/>
+  property="og:type"
+  content={type}
+>
 
 {/* TWITTER */}
 <meta
-	name="twitter:title"
-	content={fullTitle}
-/>
+  name="twitter:title"
+  content={fullTitle}
+>
 <meta
-	name="twitter:description"
-	content={description}
-/>
+  name="twitter:description"
+  content={description}
+>
 <meta
-	property="twitter:url"
-	content={href}
-/>
+  property="twitter:url"
+  content={href}
+>
 <meta
-	name="twitter:image"
-	content={fullImageHref}
-/>
+  name="twitter:image"
+  content={fullImageHref}
+>
 <meta
-	name="twitter:card"
-	content="summary_large_image"
-/>
+  name="twitter:card"
+  content="summary_large_image"
+>
 <meta
-	property="twitter:domain"
-	content={host}
-/>
+  property="twitter:domain"
+  content={host}
+>

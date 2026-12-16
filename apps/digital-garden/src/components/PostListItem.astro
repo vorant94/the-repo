@@ -15,26 +15,26 @@ const [lang, id] = post.id.split("/");
 ---
 
 <li
-	class:list={["flex flex-col py-3 text-medium", className]}
-	{...rest}
+  class:list={["text-medium flex flex-col py-3", className]}
+  {...rest}
 >
-	<Link
-		href={getRelativeLocaleUrl(lang!, `/${post.collection}/${id}`)}
-		className="flex items-center gap-3 text-slate-800 dark:text-slate-100"
-		aria-label={post.data.title}
-	>
-		<span
-			class="flex-1 truncate"
-			transition:name={`post.${id}.title`}
-		>
-			{post.data.title}
-		</span>
+  <Link
+    href={getRelativeLocaleUrl(lang!, `/${post.collection}/${id}`)}
+    className="flex items-center gap-3 text-slate-800 dark:text-slate-100"
+    aria-label={post.data.title}
+  >
+    <span
+      class="flex-1 truncate"
+      transition:name={`post.${id}.title`}
+    >
+      {post.data.title}
+    </span>
 
-		<span
-			class="whitespace-nowrap text-xs"
-			transition:name={`post.${id}.publishedAt`}
-		>
-			{formatPublishedAt(post.data.publishedAt, "short", Astro.currentLocale)}
-		</span>
-	</Link>
+    <span
+      class="text-xs whitespace-nowrap"
+      transition:name={`post.${id}.publishedAt`}
+    >
+      {formatPublishedAt(post.data.publishedAt, "short", Astro.currentLocale)}
+    </span>
+  </Link>
 </li>

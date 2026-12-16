@@ -5,18 +5,20 @@ import { ButtonLink } from "./ui/button-link";
 import { Icon } from "./ui/icon";
 ---
 
-<footer class="flex items-center gap-1 border-slate-300 border-t p-4 text-slate-500 dark:border-slate-600">
-	<span class="text-sm">Mordechai Dror © 2023-present</span>
+<footer
+  class="flex items-center gap-1 border-t border-slate-300 p-4 text-slate-500 dark:border-slate-600"
+>
+  <span class="text-sm">Mordechai Dror © 2023-present</span>
 
-	<div class="flex-1" />
+  <div class="flex-1" />
 
-	<ButtonLink
-		href={getRelativeLocaleUrl(Astro.currentLocale!, "/rss.xml")}
-		aria-label="RSS feed"
-		target="_blank"
-	>
-		<Icon glyph="rss" />
-	</ButtonLink>
+  <ButtonLink
+    href={getRelativeLocaleUrl(Astro.currentLocale!, "/rss.xml")}
+    aria-label="RSS feed"
+    target="_blank"
+  >
+    <Icon glyph="rss" />
+  </ButtonLink>
 
-  <LanguageSwitcher/>
+  <LanguageSwitcher />
 </footer>

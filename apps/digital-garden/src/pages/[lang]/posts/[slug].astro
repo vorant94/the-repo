@@ -59,73 +59,75 @@ const readingTimeText = `${formattedMinutes} ${t("post.reading-time-suffix")}`;
 ---
 
 <DefaultLayout
-	title={post.data.title}
-	description={post.data.description}
-	image={isPostWithCover(post) ? post.data.coverImage : undefined}
-	type="article"
+  title={post.data.title}
+  description={post.data.description}
+  image={isPostWithCover(post) ? post.data.coverImage : undefined}
+  type="article"
 >
-	<div class="flex flex-col gap-6">
-		{isPostWithCover(post) && (
-			<div class="self-center">
-				<ThemedImage
-					transition:name={`post.${id}.coverImage`}
-					src={post.data.coverImage}
-					srcDark={post.data.coverImageDark}
-					alt={post.data.coverAlt}
-				/>
-			</div>
-		)}
+  <div class="flex flex-col gap-6">
+    {isPostWithCover(post) && (
+      <div class="self-center">
+        <ThemedImage
+          transition:name={`post.${id}.coverImage`}
+          src={post.data.coverImage}
+          srcDark={post.data.coverImageDark}
+          alt={post.data.coverAlt}
+        />
+      </div>
+    )}
 
-		<Title
-			as="h1"
-			transition:name={`post.${id}.title`}
-		>
-			{post.data.title}
-		</Title>
+    <Title
+      as="h1"
+      transition:name={`post.${id}.title`}
+    >
+      {post.data.title}
+    </Title>
 
-		<div class="flex flex-col justify-between gap-2 lg:flex-row lg:items-center">
-			<div class="flex items-center gap-2">
-				<Caption transition:name={`post.${id}.publishedAt`}>
-					{formatPublishedAt(post.data.publishedAt, "full", locale)}
-				</Caption>
-				<Caption>&#x2022;</Caption>
-				<Caption>{readingTimeText}</Caption>
-			</div>
+    <div
+      class="flex flex-col justify-between gap-2 lg:flex-row lg:items-center"
+    >
+      <div class="flex items-center gap-2">
+        <Caption transition:name={`post.${id}.publishedAt`}>
+          {formatPublishedAt(post.data.publishedAt, "full", locale)}
+        </Caption>
+        <Caption>&#x2022;</Caption>
+        <Caption>{readingTimeText}</Caption>
+      </div>
 
-			<menu class="m-0 flex list-none gap-1 p-0">
-				{postTags.map((tag) => (
-					<li class="m-0 p-0">
-						<Tag tag={tag} />
-					</li>
-				))}
-			</menu>
-		</div>
+      <menu class="m-0 flex list-none gap-1 p-0">
+        {postTags.map((tag) => (
+          <li class="m-0 p-0">
+            <Tag tag={tag} />
+          </li>
+        ))}
+      </menu>
+    </div>
 
-		<Text as="em">{post.data.description}</Text>
+    <Text as="em">{post.data.description}</Text>
 
-		{post.data.codeUrl && (
-			<p>
-				All the code mentioned in the post can be found in my
-				<a
-					href={post.data.codeUrl}
-					target="_blank"
-					rel="noreferrer"
-				>
-					GitHub
-				</a>
-			</p>
-		)}
-	</div>
+    {post.data.codeUrl && (
+      <p>
+        All the code mentioned in the post can be found in my
+        <a
+          href={post.data.codeUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub
+        </a>
+      </p>
+    )}
+  </div>
 
-	<article class="prose dark:prose-invert prose-img:mx-auto mt-6">
-		<Content/>
-	</article>
+  <article class="prose dark:prose-invert prose-img:mx-auto mt-6">
+    <Content />
+  </article>
 
-	{!!post.data.related?.length && <RelatedPosts post={post} />}
+  {!!post.data.related?.length && <RelatedPosts post={post} />}
 
-	<CommentsServerWrapper
-   	server:defer
-   	postSlug={id}
+  <CommentsServerWrapper
+    server:defer
+    postSlug={id}
     locale={locale}
-	/>
+  />
 </DefaultLayout>

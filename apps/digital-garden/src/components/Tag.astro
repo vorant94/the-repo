@@ -20,13 +20,16 @@ const color = tailwindColors[tagHash % tailwindColors.length] as TailwindColor;
 ---
 
 <Link
-	transition:name={`tag.${tag.data.id}`}
-	href={getRelativeLocaleUrl(Astro.currentLocale!, `/${tag.collection}/${tag.data.id}`)}
+  transition:name={`tag.${tag.data.id}`}
+  href={getRelativeLocaleUrl(
+    Astro.currentLocale!,
+    `/${tag.collection}/${tag.data.id}`,
+  )}
 >
-	<Badge
-		className="inline-block! max-w-24 truncate sm:max-w-none lg:max-w-24 xl:max-w-none"
-		color={color}
-	>
-		#{tag.data.id}
-	</Badge>
+  <Badge
+    className="inline-block! max-w-24 truncate sm:max-w-none lg:max-w-24 xl:max-w-none"
+    color={color}
+  >
+    #{tag.data.id}
+  </Badge>
 </Link>

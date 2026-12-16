@@ -49,6 +49,9 @@ if (postId && !langToPostIds[langToSwitchTo].includes(postId)) {
 }
 ---
 
-<ButtonLink href={switchToUrl} aria-label={`switch to ${langToSwitchTo}`}>
-  <Icon glyph={langToSwitchTo}/>
+<ButtonLink
+  href={switchToUrl}
+  aria-label={`switch to ${langToSwitchTo}`}
+>
+  <Icon glyph={langToSwitchTo} />
 </ButtonLink>

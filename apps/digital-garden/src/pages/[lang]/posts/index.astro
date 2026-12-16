@@ -33,15 +33,13 @@ const t = createTranslate(Astro.currentLocale);
 ---
 
 <DefaultLayout title={t("posts.title")}>
-	{sortedPostYears.map((year) => (
-		<PostList>
-			<Fragment slot="title">
-				{year}
-			</Fragment>
+  {sortedPostYears.map((year) => (
+    <PostList>
+      <Fragment slot="title">{year}</Fragment>
 
-			{groupedPosts[year]!.map((post) => (
-				<PostListItem post={post} />
-			))}
-		</PostList>
-	))}
+      {groupedPosts[year]!.map((post) => (
+        <PostListItem post={post} />
+      ))}
+    </PostList>
+  ))}
 </DefaultLayout>

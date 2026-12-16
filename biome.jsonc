@@ -1,5 +1,8 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.5/schema.json",
+  "html": {
+    "experimentalFullSupportEnabled": true
+  },
   "markdown": {
     "parser": {
       "frontmatter": true
@@ -177,12 +180,13 @@
     },
     {
       "includes": ["**/*.astro"],
+      "html": {
+        "formatter": {
+          "enabled": true
+        }
+      },
       "linter": {
         "rules": {
-          "correctness": {
-            "noUnusedImports": "off", // Biome doesn't fully support .astro files, hence falsely consider imports used in templates to be unused
-            "noUnusedVariables": "off" // Biome doesn't fully support .astro files, hence falsely consider variables used in templates to be unused
-          },
           "style": {
             "useFilenamingConvention": "off" // Astro locks in file naming style as part of the framework
           }

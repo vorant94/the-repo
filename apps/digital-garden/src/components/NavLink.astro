@@ -10,17 +10,17 @@ const { pathname } = Astro.url;
 ---
 
 <li>
-	<Link
-		href={href}
-		className={cn(
-			"block rounded-full border-2 p-3 text-center font-semibold text-2xl md:p-4 lg:rounded-none lg:border-none lg:p-0 lg:text-sm",
-			"border-slate-300 bg-slate-50 lg:bg-transparent",
-			"dark:border-slate-600 dark:bg-slate-900 dark:lg:bg-transparent",
-			className,
-		)}
-		isActive={pathname.startsWith(href)}
-		{...rest}
-	>
-		<slot/>
-	</Link>
+  <Link
+    href={href}
+    className={cn(
+      "block rounded-full border-2 p-3 text-center text-2xl font-semibold md:p-4 lg:rounded-none lg:border-none lg:p-0 lg:text-sm",
+      "border-slate-300 bg-slate-50 lg:bg-transparent",
+      "dark:border-slate-600 dark:bg-slate-900 dark:lg:bg-transparent",
+      className,
+    )}
+    isActive={pathname.startsWith(href)}
+    {...rest}
+  >
+    <slot />
+  </Link>
 </li>
