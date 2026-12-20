@@ -11,6 +11,7 @@ Monorepo: pnpm workspaces, Biome for linting and formatting (including Markdown 
 - `apps/digital-garden` - Astro blog (Cloudflare Pages)
 - `apps/meta-forge` - MTG tournament data tool (Hono, Drizzle ORM, Cloudflare Workers)
 - `apps/grimoire` - Node.js CLI for MTG decklists and ManaBox collections
+- `apps/seatree` - Static React website for Knesset election results and party lineage (Vite, D3 Sankey)
 - `tools/studio` - Remotion studio for asset generation
 
 ## Instruction Scope

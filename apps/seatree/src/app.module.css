@@ -1,0 +1,165 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 4%;
+  border-bottom: 1px solid var(--line);
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+.wordmarkDot {
+  color: #b2bd6a;
+  margin-left: -9px;
+}
+.headerCaption {
+  font-size: 12px;
+  color: var(--muted);
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid var(--line);
+}
+.sourceLink {
+  margin-inline-start: auto;
+  font-size: 12px;
+  text-decoration: none;
+}
+.sourceLink span {
+  margin-inline-start: 12px;
+}
+.main {
+  padding: 24px 4% 0;
+}
+.readingNotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 24px 0 32px;
+}
+.readingNotes p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 480px;
+}
+.readingNotes strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+.sources {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  font-size: 12px;
+}
+.sources summary {
+  cursor: pointer;
+}
+.sources > summary {
+  font-weight: 600;
+}
+.sources > summary span {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-inline-start: 20px;
+}
+.sources > p {
+  max-width: 850px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.electionResults {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.electionResults summary {
+  padding-bottom: 12px;
+}
+.electionResults time {
+  margin-inline-start: 15px;
+  color: var(--muted);
+}
+.electionResults p {
+  max-width: 700px;
+  line-height: 1.8;
+}
+.electionResults table {
+  border-collapse: collapse;
+  width: min(100%, 700px);
+  margin: 18px 0;
+  text-align: start;
+  font-size: 12px;
+}
+.electionResults caption {
+  text-align: start;
+  color: var(--muted);
+  margin: 10px 0;
+}
+.electionResults td,
+.electionResults th {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.electionResults tbody th {
+  font-weight: 400;
+}
+.electionResults td {
+  font-variant-numeric: tabular-nums;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  margin: 30px 4% 0;
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+.footerBrand {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.7px;
+}
+.footer a {
+  margin-inline-start: auto;
+  text-decoration: none;
+}
+@media (width < 900px) {
+  .headerCaption {
+    display: none;
+  }
+  .readingNotes {
+    gap: 24px;
+  }
+}
+@media (width < 540px) {
+  .header {
+    padding-block: 18px;
+  }
+  .wordmark {
+    font-size: 27px;
+  }
+  .readingNotes {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .sources > summary span {
+    display: block;
+    margin: 8px 0 0;
+    margin-inline-start: 15px;
+  }
+  .footer {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .footer a {
+    margin-inline-start: 0;
+  }
+}

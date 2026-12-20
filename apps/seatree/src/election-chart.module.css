@@ -1,0 +1,215 @@
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  overflow: clip;
+}
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 30px 22px;
+  gap: 24px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.heading {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 35px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  margin: 8px 0 0;
+}
+.topline p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 15px 30px;
+  font-size: 10px;
+  color: var(--muted);
+  border-block: 1px solid var(--line);
+}
+.key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.keyBar {
+  height: 13px;
+  width: 4px;
+  background: #50795a;
+  border-radius: 1px;
+}
+.keyRibbon {
+  width: 24px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #a7bea6, #d6c2a4);
+  transform: rotate(-12deg);
+}
+.key .scrollHint {
+  margin-inline-start: auto;
+  color: var(--accent-link);
+}
+.scrollHint span {
+  font-size: 18px;
+  margin-inline-start: 8px;
+}
+.scroll {
+  overflow: auto;
+  max-height: 76vh;
+  min-height: 420px;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+.canvas {
+  position: relative;
+}
+.electionHeadings {
+  display: grid;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--sticky-surface);
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0 16px;
+  padding-inline-start: 30px;
+  width: 100%;
+}
+.canvas > svg {
+  display: block;
+  overflow: visible;
+}
+.columnGuide {
+  stroke: var(--guide);
+  stroke-dasharray: 2 5;
+}
+.ribbons path {
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+.ribbons path:hover {
+  opacity: 0.7;
+}
+.partyNode {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0 4px 0 24px;
+  background: transparent;
+  color: var(--node-text);
+  font-family: inherit;
+  font-size: 10px;
+  text-align: left;
+  text-shadow:
+    0 0 3px var(--surface),
+    0 0 3px var(--surface);
+}
+.partyNode:hover,
+.partyNode:focus-visible {
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+.partyNode:focus-visible {
+  outline-offset: -2px;
+}
+.partyNodeRtl {
+  padding: 0 24px 0 4px;
+  text-align: right;
+}
+.bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 14px 30px;
+  min-height: 66px;
+}
+.bottomline > p {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 400px;
+  margin: 0;
+}
+.seatDetail {
+  text-align: end;
+  font-size: 11px;
+  min-height: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.seatDetail > span {
+  color: var(--muted);
+}
+.seatDetail strong {
+  color: var(--text);
+  border-inline-start: 3px solid;
+  padding-inline-start: 8px;
+}
+.seatDetailVisible {
+  position: fixed;
+  inset-inline-end: 24px;
+  bottom: 24px;
+  z-index: 5;
+  padding: 16px 20px;
+  max-width: calc(100vw - 48px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 30px var(--shadow);
+  pointer-events: none;
+}
+@media (width < 900px) {
+  .topline,
+  .key,
+  .bottomline {
+    padding-inline: 20px;
+  }
+  .key .scrollHint {
+    margin-inline-start: 0;
+  }
+}
+@media (width < 540px) {
+  .topline {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .topline p br {
+    display: none;
+  }
+  .key {
+    gap: 14px;
+  }
+  .bottomline {
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 10px;
+  }
+  .seatDetail {
+    text-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbons path {
+    transition: none;
+  }
+}

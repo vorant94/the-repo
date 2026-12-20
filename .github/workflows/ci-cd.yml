@@ -83,6 +83,13 @@ jobs:
       - name: Unused Code
         run: pnpm run unused-code:check
 
+  seatree:
+    needs: [detect, workspace-checks]
+    if: contains(fromJson(needs.detect.outputs.packages || '[]'), 'seatree')
+    uses: ./.github/workflows/pipeline.yml
+    with:
+      workspace: seatree
+
   grimoire:
     needs: [detect, workspace-checks]
     if: contains(fromJson(needs.detect.outputs.packages || '[]'), 'grimoire')

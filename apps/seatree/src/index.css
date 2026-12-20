@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+
+:root {
+  color-scheme: light dark;
+  font-family: "DM Sans", Arial, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --background: light-dark(#f7f7ef, #141c19);
+  --surface: light-dark(#fffef9, #1b2822);
+  --sticky-surface: light-dark(#fffef9f7, #1b2822f7);
+  --text: light-dark(#263d32, #e0e9e2);
+  --muted: light-dark(#69766d, #aebfb4);
+  --line: light-dark(#dce2d6, #3b5044);
+  --panel-border: light-dark(#d6ded1, #41584a);
+  --accent: light-dark(#3b5141, #d0dfcf);
+  --accent-strong: light-dark(#132b1c, #eef5ef);
+  --accent-link: light-dark(#3e5e43, #c4dabd);
+  --focus: light-dark(#1d6949, #a7d2a9);
+  --node-text: light-dark(#314637, #ecf4eb);
+  --scroll-thumb: light-dark(#9cab91, #627c68);
+  --scroll-track: light-dark(#f0f2e8, #19251f);
+  --guide: light-dark(#e3e7dc, #45614d);
+  --early-background: light-dark(#f3ead7, #443822);
+  --early-text: light-dark(#876124, #edd09b);
+  --attempt-background: light-dark(#eee8f4, #3b3049);
+  --attempt-text: light-dark(#705082, #d9bdec);
+  --none-background: light-dark(#f6e6e0, #482e28);
+  --none-text: light-dark(#954d36, #f2b6a1);
+  --shadow: light-dark(#263d3220, #00000066);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+a:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
