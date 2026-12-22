@@ -7,7 +7,8 @@ export function parseDeck(content: string): Array<DeckCard> {
   let zone: DeckCard["zone"] = "mainboard";
 
   for (const line of content.split("\n")) {
-    if (line.trim() === "Sideboard") {
+    const header = line.trim().toLowerCase();
+    if (header === "sideboard" || header === "// sideboard") {
       zone = "sideboard";
       continue;
     }
@@ -38,7 +39,10 @@ export function parseDeckLine(line: string): Array<string> | null {
   }
 
   const { name, quantity } = deckLineSchema.parse({
-    name: normalized.slice(separator + 1).trim(),
+    name: normalized
+      .slice(separator + 1)
+      .trim()
+      .replace(/ \([a-z0-9]+\) \S+(?: \*[a-z]+\*)?$/i, ""),
     quantity: rawQuantity,
   });
   return Array.from({ length: quantity }, () => name);

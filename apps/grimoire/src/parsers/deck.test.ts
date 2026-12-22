@@ -1,8 +1,30 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import dedent from "dedent";
 import { countDeckCardsByName, parseDeck, parseDeckLine } from "./deck.ts";
 
 describe("parseDeck", () => {
+  test("parses ManaBox printing details and sideboard headers", () => {
+    const content = dedent`
+      1 Forest (ECL) 278
+      1 Forest (ECL) 278 *F*
+
+      // SIDEBOARD
+      2 Weather the Storm (MH1) 191
+      2 Weather the Storm (STA) 58
+    `;
+    const expected = [
+      { name: "Forest", zone: "mainboard" },
+      { name: "Forest", zone: "mainboard" },
+      { name: "Weather the Storm", zone: "sideboard" },
+      { name: "Weather the Storm", zone: "sideboard" },
+      { name: "Weather the Storm", zone: "sideboard" },
+      { name: "Weather the Storm", zone: "sideboard" },
+    ];
+
+    assert.deepEqual(parseDeck(content), expected);
+  });
+
   test("parses the deck with different cards", () => {
     const parsed = parseDeck("4 Counterspell\n2 Force Spike\n1 Dispel");
 
@@ -56,6 +78,19 @@ describe("parseDeck", () => {
 });
 
 describe("parseDeckLine", () => {
+  test("removes ManaBox set codes and collector numbers from card names", () => {
+    const expected = ["Arbor Elf", "Arbor Elf", "Arbor Elf", "Arbor Elf"];
+
+    assert.deepEqual(parseDeckLine("4 Arbor Elf (A25) 160"), expected);
+    assert.deepEqual(parseDeckLine("4 Arbor Elf (M13) 160"), expected);
+  });
+
+  test("preserves parentheses that belong to a card name", () => {
+    const expected = ["B.F.M. (Big Furry Monster)"];
+
+    assert.deepEqual(parseDeckLine("1 B.F.M. (Big Furry Monster)"), expected);
+  });
+
   test("returns null for empty line", () => {
     assert.equal(parseDeckLine(""), null);
   });

@@ -27,6 +27,9 @@ node /path/to/the-repo/apps/grimoire/src/main.ts merge a.txt b.txt
   copies together. It returns a combined list with all cards in the mainboard and writes
   an alphabetically sorted decklist to `out/merged.txt`. Override the destination
   with `--outputPath path/to/merged.txt`.
+  Deck parsing ignores ManaBox set codes, collector numbers, and finish markers,
+  so different printings of a card count together. Both `Sideboard` and
+  `// SIDEBOARD` headers are supported.
 - `compare <file...>` requires at least two inputs: decks, collection CSVs, or a
   mixture of both. Each `.csv` path (case-insensitive) is parsed as a collection;
   other paths are parsed as decklists. Full ManaBox exports and Grimoire's own
